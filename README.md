@@ -156,10 +156,11 @@ runs migrations on startup without waiting for the database itself.
 
 ## Limitations and Differences
 
-1. **Analytics layer (Cube) is not bundled.** Formbricks v5 ships a Cube
-   semantic-layer service for analytics. To keep this package light, Cube is
-   omitted: `CUBEJS_API_URL` is set to an unused local URL (only its format is
-   validated; it is contacted lazily). Survey building and response collection
+1. **Companion services (Cube & Hub) are not bundled.** Formbricks v5 ships a
+   Cube analytics semantic-layer and a Hub service. To keep this package light,
+   both are omitted: `CUBEJS_API_URL` and `HUB_API_URL` point at unused local
+   URLs (only their format is validated; they are contacted lazily) and their
+   secret/key reuse a generated value. Survey building and response collection
    work normally; Cube-backed analytics/insights are unavailable.
 2. **Single canonical origin for links.** `WEBAPP_URL` is the first StartOS
    address, so survey-share and email links use that origin even when you access
@@ -214,6 +215,8 @@ startos_managed_env_vars:
   - CRON_SECRET
   - CUBEJS_API_URL
   - CUBEJS_API_SECRET
+  - HUB_API_URL
+  - HUB_API_KEY
   - WEBAPP_URL
   - NEXTAUTH_URL
   - AUTH_TRUST_HOST

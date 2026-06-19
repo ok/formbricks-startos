@@ -50,10 +50,12 @@ upstream release:
 
 ## Notes on this package's design
 
-- **Cube is intentionally omitted.** Formbricks v5 expects a Cube analytics
-  service; `CUBEJS_API_URL` is stubbed to a well-formed but unused local URL
-  (its format is validated; it is only contacted lazily). Core survey features
-  work without it.
+- **Cube and Hub are intentionally omitted.** Formbricks v5 expects a Cube
+  analytics service and a Hub service; both `CUBEJS_API_URL`/`HUB_API_URL` (and
+  their secret/key) are required by the env schema and the server refuses to
+  boot without them. They are stubbed to well-formed but unused local URLs plus
+  a reused generated secret (validated for format, contacted lazily). Core
+  survey features work without them.
 - **Redis is bundled** because `apps/web/lib/env.ts` requires `REDIS_URL` in
   production (the `.env.example` "optional" note is stale).
 - **PostgreSQL must be pgvector-enabled** — Formbricks' migrations create the
