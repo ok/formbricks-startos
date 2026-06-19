@@ -80,12 +80,17 @@ export const main = sdk.setupMain(async ({ effects }) => {
     NEXTAUTH_SECRET: nextauthSecret,
     ENCRYPTION_KEY: encryptionKey,
     CRON_SECRET: cronSecret,
-    // Cube (the v5 analytics semantic layer) is not bundled in this package.
-    // Formbricks' env schema requires a well-formed CUBEJS_API_URL, but Cube is
-    // only contacted lazily for analytics — survey building and response
-    // collection work without it. The URL points at an unused local port.
+    // Cube (analytics semantic layer) and the Formbricks Hub are v5 companion
+    // services we do not bundle. Their vars are still required by the env schema
+    // (CUBEJS_API_URL/HUB_API_URL are z.url(); the secret/key are non-empty
+    // strings) and the server refuses to boot without them — but both are only
+    // contacted lazily, so survey building and response collection work without
+    // them. We point the URLs at unused local ports and reuse one generated
+    // secret for the keys.
     CUBEJS_API_URL: 'http://127.0.0.1:4000',
     CUBEJS_API_SECRET: cubejsSecret,
+    HUB_API_URL: 'http://127.0.0.1:3100',
+    HUB_API_KEY: cubejsSecret,
     WEBAPP_URL: webappUrl,
     NEXTAUTH_URL: webappUrl,
     AUTH_TRUST_HOST: '1',
